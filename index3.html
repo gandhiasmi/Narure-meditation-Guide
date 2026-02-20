@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nature Meditation Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #a8e063, #56ab2f);
+            text-align: center;
+            padding: 50px;
+            color: #2d3e2f;
+        }
+
+        h1 {
+            color: #1b5e20;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            border-radius: 5px;
+            border: none;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #1b5e20;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2e7d32;
+        }
+
+        #output {
+            margin-top: 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            width: 60%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌿 Nature Meditation Guide</h1>
+    <p>Enter a location (e.g., Pine Forest, Beach, Mountain)</p>
+
+    <input type="text" id="locationInput" placeholder="Enter location">
+    <br>
+    <button onclick="generateMeditation()">Start Meditation</button>
+
+    <div id="output"></div>
+
+    <script>
+        function generateMeditation() {
+            let location = document.getElementById("locationInput").value;
+
+            if (location.trim() === "") {
+                alert("Please enter a location.");
+                return;
+            }
+
+            let script = `
+            Close your eyes and imagine yourself in a peaceful ${location}.
+            Take a slow deep breath in... and gently breathe out.
+            Feel the natural energy around you.
+            Hear the soft sounds of ${location} surrounding you.
+            Inhale calmness... exhale tension.
+            With every breath, feel more relaxed and grounded.
+            Stay here for a moment, fully present.
+            When you are ready, slowly open your eyes.
+            `;
+
+            document.getElementById("output").innerHTML = script;
+        }
+    </script>
+
+</body>
+</html>
